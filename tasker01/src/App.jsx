@@ -1,9 +1,18 @@
 import "./App.css";
+import Footer from "./components/Footer";
+import Header from "./components/Header";
+import HeroSection from "./components/HeroSection";
+import TaskBoard from "./components/task/TaskBoard";
 
 function App() {
   return (
     <>
-      <h1>He is an certified kobita!</h1>
+      <Header />
+      <main className="flex flex-col justify-center items-center">
+        <HeroSection />
+        <TaskBoard />
+      </main>
+      <Footer />
     </>
   );
 }
