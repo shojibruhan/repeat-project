@@ -12,6 +12,7 @@ function App() {
         <HeroSection />
         <TaskBoard />
       </main>
+
       <Footer />
     </>
   );
