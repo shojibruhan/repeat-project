@@ -59,6 +59,21 @@ const TaskBoard = () => {
     setTaskToUpdate(null);
   };
 
+  const handleFavourite = (taskId) => {
+    const updatedTask = tasks.map((task) =>
+      task.id === taskId ? { ...task, isFavorite: !task.isFavorite } : task,
+    );
+
+    // Alternate
+    // const taskIndex = tasks.findIndex((task) => task.id === taskId);
+    // const newTasks = [...tasks];
+
+    // newTasks[taskIndex].isFavorite = !newTasks[taskIndex].isFavorite;
+
+    setTasks(updatedTask);
+    // setTasks(newTasks);
+  };
+
   return (
     <section className="mb-20" id="tasks">
       {showAddModal && (
@@ -82,6 +97,7 @@ const TaskBoard = () => {
             tasks={tasks}
             onEdit={handleEditTask}
             onDelete={handleDeleteSingleTask}
+            onFav={handleFavourite}
           />
         </div>
       </div>
