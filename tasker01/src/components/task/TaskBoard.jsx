@@ -16,19 +16,53 @@ const TaskBoard = () => {
 
   const [tasks, setTasks] = useState([defaultTask]);
   const [showAddModal, setShowAddModal] = useState(false);
+  const [taskToUpdate, setTaskToUpdate] = useState(null);
 
-  const handleAddTask = (newTask) => {
-    console.log(newTask);
-    setTasks([...tasks, newTask]);
+  const handleAddEditTask = (newTask, isAdd) => {
+    if (isAdd) {
+      setTasks([...tasks, newTask]);
+    } else {
+      setTasks(
+        tasks.map((task) => {
+          if (task.id === newTask.id) {
+            return newTask;
+          } else {
+            return task;
+          }
+        }),
+      );
+    }
     setShowAddModal(false);
   };
   const handleDeleteALLTask = () => {
     console.log("Delete task");
   };
 
+  const handleEditTask = (task) => {
+    setTaskToUpdate(task);
+    setShowAddModal(true);
+    // const task = tasks.find((task) => task.id === id);
+    console.log(task);
+  };
+
+  const handleDeleteSingleTask = () => {
+    console.log("Delete");
+  };
+
+  const handleCloseClick = () => {
+    setShowAddModal(false);
+    setTaskToUpdate(null);
+  };
+
   return (
     <section className="mb-20" id="tasks">
-      {showAddModal && <AddTaskModal onSave={handleAddTask} />}
+      {showAddModal && (
+        <AddTaskModal
+          onSave={handleAddEditTask}
+          taskToUpdate={taskToUpdate}
+          onCloseClick={handleCloseClick}
+        />
+      )}
       <div className="container">
         <div className="p-2 flex justify-end">
           <Search />
@@ -39,7 +73,11 @@ const TaskBoard = () => {
             onAddTask={() => setShowAddModal(true)}
             onDeleteALLTask={handleDeleteALLTask}
           />
-          <TaskList tasks={tasks} />
+          <TaskList
+            tasks={tasks}
+            onEdit={handleEditTask}
+            onDelete={handleDeleteSingleTask}
+          />
         </div>
       </div>
     </section>
