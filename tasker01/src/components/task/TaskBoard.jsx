@@ -36,6 +36,9 @@ const TaskBoard = () => {
   };
   const handleDeleteALLTask = () => {
     console.log("Delete task");
+    // tasks.length = 0;
+    setTasks([]);
+    console.log(tasks);
   };
 
   const handleEditTask = (task) => {
@@ -45,8 +48,10 @@ const TaskBoard = () => {
     console.log(task);
   };
 
-  const handleDeleteSingleTask = () => {
-    console.log("Delete");
+  const handleDeleteSingleTask = (taskId) => {
+    const taskAfterDelete = tasks.filter((task) => task.id !== taskId);
+
+    setTasks(taskAfterDelete);
   };
 
   const handleCloseClick = () => {
