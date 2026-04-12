@@ -30,6 +30,20 @@ app.post("/", async (req, res) => {
 });
 
 // find a single player
+app.get("/:id", async (req, res) => {
+  const id = req.params.id;
+
+  const data = await fs.readFile("./data.json");
+  const players = JSON.parse(data);
+
+  const player = players.find((item) => item.id === id);
+
+  if (!player) {
+    res.status(404).json({ message: "Player not found" });
+  } else {
+    res.status(201).json(player);
+  }
+});
 
 const PORT = 4000;
 app.listen(PORT, () => {
