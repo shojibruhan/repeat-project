@@ -1,5 +1,6 @@
 const http = require("http");
 const { handleReqRes } = require("./helpers/handleReqRes");
+const environments = require("./helpers/environments");
 // app object - module scaffolding
 const app = {};
 
@@ -11,8 +12,8 @@ app.config = {
 // createServer
 app.createServer = () => {
   const server = http.createServer(app.handleReqRes);
-  server.listen(app.config.port, () => {
-    console.log(`🟢 Server start successfully run in ${app.config.port}`);
+  server.listen(environments.port, () => {
+    console.log(`🟢 Server start successfully run in ${environments.port}`);
   });
 };
 
