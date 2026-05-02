@@ -1,2 +1,5 @@
 html
 .DS_Store
+del
+express_basic/node_modules
+node01/node_modules
